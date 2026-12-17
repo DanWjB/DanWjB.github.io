@@ -139,9 +139,9 @@ footer { display: flex; justify-content: center; gap: 36px; padding: 140px 20px 
 /* Scrapbook flowers: they rest on top of the page and never block a click. */
 html, body { overflow-x: clip; }
 .opening, section { position: relative; }
-.flower { position: absolute; z-index: 2; width: var(--w); height: var(--w); object-fit: contain; pointer-events: none; transform: rotate(var(--tilt)); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)); }
-.f-top-right { --w: 280px; --tilt: 14deg; top: 2%; right: -100px; }
-.f-top-left { --w: 210px; --tilt: -20deg; top: 44%; left: -80px; }
+/* Loose flowers in the opening are placed by app.js. */
+.flower.loose { --w: calc(var(--size) * 1px); margin: calc(var(--w) / -2) 0 0 calc(var(--w) / -2); }
+.flower { position: absolute; z-index: 2; width: var(--w); height: var(--w); object-fit: contain; pointer-events: none; will-change: transform; transform: rotate(var(--tilt)); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)); }
 .f-onco { --w: 230px; --tilt: 12deg; top: 16px; right: -120px; }
 .f-onco-low { --w: 210px; --tilt: -12deg; bottom: -90px; left: -110px; }
 .f-gym-top { --w: 200px; --tilt: 10deg; top: 30px; right: -105px; }
@@ -149,8 +149,6 @@ html, body { overflow-x: clip; }
 .f-gym { --w: 270px; --tilt: -14deg; bottom: -90px; left: -140px; }
 .f-compass { --w: 220px; --tilt: 16deg; top: 40px; right: -115px; }
 .f-about { --w: 170px; --tilt: -14deg; top: -50px; left: calc(50% - 240px); }
-.f-low-right { --w: 220px; --tilt: -10deg; top: 56%; right: -90px; }
-.f-high-left { --w: 220px; --tilt: 18deg; top: 0; left: -80px; }
 .f-onco-left { --w: 210px; --tilt: -16deg; top: 10px; left: -125px; }
 .f-gym-right { --w: 230px; --tilt: 12deg; bottom: -80px; right: -120px; }
 .f-compass-low { --w: 220px; --tilt: -10deg; bottom: -90px; left: -125px; }
@@ -161,8 +159,6 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) {
   :root { --t-body: 19px; }
   section { margin-top: 90px; }
-  .f-low-right { --w: 76px; right: -48px; top: 72%; }
-  .f-high-left { --w: 72px; left: -42px; top: 22%; }
   .f-onco-left { --w: 80px; left: -50px; top: -50px; }
   .f-gym-right { --w: 90px; right: -46px; bottom: -64px; }
   .f-compass-low { --w: 100px; left: -54px; bottom: -60px; }
@@ -170,8 +166,6 @@ html, body { overflow-x: clip; }
   .f-more-right { --w: 84px; right: -44px; top: -50px; }
   .f-about-right { --w: 96px; left: auto; right: -20px; top: 210px; }
   .f-about-low { --w: 90px; right: -34px; bottom: -60px; }
-  .f-top-right { --w: 100px; right: -58px; top: -40px; }
-  .f-top-left { --w: 72px; left: -40px; top: -6px; }
   .f-onco { --w: 84px; right: -50px; top: -56px; }
   .f-onco-low { --w: 100px; left: -50px; bottom: -60px; }
   .f-gym-top { --w: 80px; right: -36px; top: -50px; }
