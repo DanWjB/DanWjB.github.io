@@ -8,14 +8,90 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Lighting for the tortoiseshell name, like letters cut from a pickguard: a flat polished face,
+       a thin lit edge, a short solid side and a soft shadow. app.js moves the reflection. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="gloss" x="-5%" y="-10%" width="110%" height="125%" color-interpolation-filters="sRGB">
+      <!-- the side of the slab, showing below and to the right -->
+      <feOffset in="SourceAlpha" dx="1" dy="1" result="d1"/>
+      <feOffset in="SourceAlpha" dx="1.6" dy="2.2" result="d2"/>
+      <feOffset in="SourceAlpha" dx="2" dy="3" result="d3"/>
+      <feMerge result="depth">
+        <feMergeNode in="d3"/>
+        <feMergeNode in="d2"/>
+        <feMergeNode in="d1"/>
+      </feMerge>
+      <feFlood flood-color="#4a1606"/>
+      <feComposite in2="depth" operator="in" result="side"/>
+      <!-- a hairline of light along the top edge of the face -->
+      <feOffset in="SourceAlpha" dx=".8" dy="1"/>
+      <feComposite in="SourceAlpha" operator="out" result="top"/>
+      <feFlood flood-color="#fff" flood-opacity=".5"/>
+      <feComposite in2="top" operator="in" result="edge"/>
+      <!-- the lower right edge turns away from the light -->
+      <feOffset in="SourceAlpha" dx="-1" dy="-1.4"/>
+      <feComposite in="SourceAlpha" operator="out" result="low"/>
+      <feFlood flood-color="#1a0800" flood-opacity=".4"/>
+      <feComposite in2="low" operator="in" result="shade"/>
+      <!-- a reflection across the face, which rounds off softly at the edges -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="soft"/>
+      <feSpecularLighting in="soft" surfaceScale="2.6" specularConstant=".8" specularExponent="70" lighting-color="#fff8ee">
+        <fePointLight x="200" y="-20" z="190"/>
+      </feSpecularLighting>
+      <feComposite in2="SourceAlpha" operator="in" result="shine"/>
+      <feComposite in="shine" in2="SourceGraphic" operator="arithmetic" k2="1" k3="1" result="glossy"/>
+      <!-- fingerprints and smears (drawn by app.js), seen only where the light falls on them -->
+      <feImage x="0" y="0" width="0" height="0" preserveAspectRatio="none" result="prints"/>
+      <feSpecularLighting in="SourceAlpha" surfaceScale="0" specularConstant=".9" specularExponent="30" lighting-color="#ffeeda" result="sheen">
+        <fePointLight x="200" y="-20" z="160"/>
+      </feSpecularLighting>
+      <feGaussianBlur in="prints" stdDeviation="1.1" result="smudged"/>
+      <feComposite in="sheen" in2="smudged" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in" result="marks"/>
+      <feComposite in="marks" in2="glossy" operator="arithmetic" k1="0" k2="1" k3="1" result="face"/>
+      <feDropShadow in="depth" dx="1.5" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".8" result="cast"/>
+      <feMerge>
+        <feMergeNode in="cast"/>
+        <feMergeNode in="side"/>
+        <feMergeNode in="face"/>
+        <feMergeNode in="shade"/>
+        <feMergeNode in="edge"/>
+      </feMerge>
+    </filter>
+    <!-- The plaid name, like letters cut from wool: hairy edges, a padded surface and no shine. -->
+    <filter id="wool" x="-8%" y="-15%" width="116%" height="135%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="cloth"/>
+      <!-- stray fibres sticking out past the edge -->
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="11" xChannelSelector="G" yChannelSelector="R"/>
+      <feComponentTransfer result="fibres"><feFuncA type="linear" slope=".6"/></feComponentTransfer>
+      <feMerge result="body">
+        <feMergeNode in="fibres"/>
+        <feMergeNode in="cloth"/>
+      </feMerge>
+      <!-- soft padding, lit from the upper left -->
+      <feGaussianBlur in="cloth" stdDeviation="3.5"/>
+      <feDiffuseLighting surfaceScale="4.5" diffuseConstant="1.22" lighting-color="#fff" result="light">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="body" in2="light" operator="arithmetic" k1="1" result="padded"/>
+      <feDropShadow in="body" dx="1" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".75" result="cast"/>
+      <feMerge>
+        <feMergeNode in="cast"/>
+        <feMergeNode in="padded"/>
+      </feMerge>
+    </filter>
+  </svg>
+
   <header class="opening">
-    <h1>Daniel Banks</h1>
+    <h1><button type="button" title="Try another pattern">Daniel Banks</button></h1>
 
     <p class="statement">
-      I'm a software engineer and UX designer. I made
-      <a href="#oncotrack">OncoTrack</a> for people going through cancer treatment,
-      <a href="#gymapp-ios">GymApp</a> for lifting, and
-      <a href="#nesw-compass">a compass and map for Minecraft</a>.
+      Developer and UX designer<br>
+      Software to
+      <a href="#oncotrack">reflect</a>,
+      <a href="#gymapp-ios">improve</a>, and
+      <a href="#nesw-compass">enjoy</a>
     </p>
 
     <nav>
