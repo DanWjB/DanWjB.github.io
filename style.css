@@ -48,15 +48,18 @@ nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset:
 
 /* Opening: a lot of quiet paper, a name, and one sentence. */
 /* Shorter than the screen, so the top of the first bento shows and invites a scroll. */
-.opening { min-height: calc(100vh - 370px); min-height: calc(100svh - 370px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: clamp(24px, 5vh, 48px) 20px; }
+.opening { min-height: calc(100vh - 370px); min-height: calc(100svh - 370px); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; --gap: clamp(12px, 2vh, 20px); }
+/* Golden ratio: the space above the name, tag line and links is 0.382 of the free space and the space below is 0.618. The gap before the links is 2.618 (1.618 squared) times the one before the tag line. */
+.opening::before, .opening::after { content: ""; flex: 0.382 1 0; min-height: clamp(24px, 5vh, 48px); }
+.opening::after { flex-grow: 0.618; }
 .opening h1 { font-style: italic; font-size: var(--t-display); line-height: 1; letter-spacing: -.015em; animation: rise 1.4s ease both; }
 /* The name is a button: each click fills the letters with a new pattern. It stays above the flowers. */
 .opening h1 { position: relative; z-index: 100; }
 .opening h1 button { font: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0 .12em .08em; cursor: pointer; }
 .opening h1 button.patterned { color: transparent; -webkit-background-clip: text; background-clip: text; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.statement { font-size: var(--t-h3); line-height: 1.3; max-width: 25em; margin-top: clamp(16px, 3vh, 32px); animation: rise 1.4s .3s ease both; text-wrap: balance; }
-nav { display: flex; gap: 36px; margin-top: clamp(20px, 4vh, 40px); }
+.statement { font-size: var(--t-h3); line-height: 1.3; max-width: 25em; margin-top: var(--gap); animation: rise 1.4s .3s ease both; text-wrap: balance; }
+nav { display: flex; gap: 40px; margin-top: calc(var(--gap) * 2.618); }
 
 section { margin-top: 150px; scroll-margin-top: 30px; }
 #featured section:first-child { margin-top: 20px; }

@@ -1,4 +1,4 @@
-// The name on the home page is lettered in tortoiseshell or wool, picked at random each visit; clicking it swaps.
+// The name on the home page is plain white. Clicking it dresses the letters in tortoiseshell, then wool, then plain again.
 // Each material is a picture for the letters plus its own lighting in index.html (#gloss and #wool).
 // To add one: write a picture (see tile), add it to fills below, and give it a filter there.
 const title = document.querySelector(".opening h1 button");
@@ -169,20 +169,26 @@ if (title) {
   document.fonts.ready.then(smudges);
   addEventListener("resize", smudges);
 
+  // Plain white until it is clicked. Each click then moves to the next material, and after the last one back to plain.
   const wear = (i) => {
-    const [image, size, material] = fills[i];
-    title.style.filter = `url(#${material})`;
-    title.classList.add("patterned");
-    title.style.backgroundImage = image();
-    title.style.backgroundSize = size;
+    worn = i;
+    title.classList.toggle("patterned", i >= 0);
+    if (i < 0) {
+      title.style.filter = title.style.backgroundImage = title.style.backgroundSize = "";
+    } else {
+      const [image, size, material] = fills[i];
+      title.style.filter = `url(#${material})`;
+      title.style.backgroundImage = image();
+      title.style.backgroundSize = size;
+    }
     sessionStorage.setItem("name", i);
   };
-  // A material at random on each visit (the same one after a case study); each click swaps it.
-  const kept = cameBack && sessionStorage.getItem("name");
-  let worn = (kept ? +kept : Math.floor(rand(fills.length))) % fills.length;
-  shell.decode().then(() => wear(worn));
+  // After a case study the name is as it was left.
+  const kept = cameBack ? sessionStorage.getItem("name") : null;
+  let worn = -1;
+  if (kept !== null && +kept >= 0) shell.decode().then(() => wear(+kept % fills.length));
   title.addEventListener("click", async () => {
     await shell.decode();
-    wear((worn = (worn + 1) % fills.length));
+    wear(worn + 1 >= fills.length ? -1 : worn + 1);
   });
 }
