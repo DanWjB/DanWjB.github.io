@@ -2,7 +2,7 @@
   TYPE RULES
   Garamond  = titles and anything you read in sentences.
   Podium    = the interface: navigation, buttons, tags, labels, card descriptions.
-  Italic    = an aside in Garamond: subtitles, captions, placeholders. The one exception is the name on the home page. Never for other titles or hover.
+  Italic    = an aside in Garamond: subtitles, captions. The one exception is the name on the home page. Never for other titles or hover.
   Weight    = regular only. Hierarchy comes from size, colour and space.
   Scale     = the --t-* steps below, each about 1.33x the one before. Use no other sizes.
 */
@@ -40,7 +40,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #2f7de1; outline-offs
 
 /* Italic asides */
 .title p, .tile p, .lead { font-family: var(--serif); font-style: italic; color: var(--quiet); }
-.story > .caption, .note, .placeholder { font-family: var(--serif); font-style: italic; color: var(--quiet); font-size: var(--t-body); }
+.story > .caption, .note { font-family: var(--serif); font-style: italic; color: var(--quiet); font-size: var(--t-body); }
 
 /* Links inside sentences are underlined; interface links underline on hover. */
 .statement a, .about a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
@@ -90,16 +90,17 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .tile video, .tile img { flex: none; width: min(78%, 260px); height: auto; margin-top: 18px; transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .tile.cover video, .tile.cover img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
 .tile.cover video { object-position: bottom; }
-.tile .slot { flex: 1; align-self: stretch; display: flex; justify-content: center; margin: 14px; }
+.tile.shot img { border-radius: 24px; }
+.tile.w4 img { width: min(82%, 440px); }
+.tile .big { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 20px 20px; font-weight: 400; font-size: clamp(52px, 7vw, 92px); line-height: 1; text-align: center; }
 
-.cards { grid-auto-rows: 320px; }
+.cards { grid-auto-rows: minmax(150px, auto); }
 .card { display: flex; flex-direction: column; background: var(--card); border-radius: 28px; overflow: hidden; transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .card-body { padding: 22px 26px 14px; }
 .card h3 { font-size: var(--t-lead); }
 .card p { font-size: var(--t-label); color: var(--quiet); margin-top: 6px; }
 .cover-art { flex: 1; min-height: 0; overflow: hidden; display: flex; justify-content: center; }
 .cover-art img { width: 56%; height: auto; align-self: flex-start; }
-.placeholder { align-items: center; margin: 0 14px 14px; border-radius: 18px; border: 1.5px dashed #555; }
 .cards .card:nth-child(4n+1) { background: #141a12; }
 .cards .card:nth-child(4n+2) { background: #1d160f; }
 .cards .card:nth-child(4n+3) { background: #10161d; }
@@ -116,8 +117,6 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .prose p { margin-top: 12px; }
 .screen { display: flex; justify-content: center; border-radius: 28px; padding: 36px 20px; margin-top: 36px; }
 .screen img { width: min(100%, 340px); height: auto; }
-.placeholder.big { display: flex; justify-content: center; height: 320px; margin: 36px 0 0; }
-.story > .todo { font-family: var(--serif); font-style: italic; color: var(--quiet); }
 .out { text-align: center; margin-top: 36px; }
 .button { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 30px; padding: 9px 20px; }
 .note { text-align: center; margin-bottom: 28px; }

@@ -16,8 +16,6 @@ const heading = (p, level = "h2") =>
 
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 const caseLink = (id) => `case-study.html?s=${id}`;
-// Which case study a tile opens: its written one, or one made from the tile itself.
-const tileId = (t, p) => t.story || `${p.id}-${(t.title || "screen").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
 // A short silent video that plays on repeat, in place of a heavy animated GIF.
 function loop(file, label) {
@@ -27,23 +25,21 @@ function loop(file, label) {
 }
 
 function tile(t, p) {
-  const cls = `tile w${t.span}${t.tall ? " tall" : ""}${t.fit === "cover" ? " cover" : ""}${t.title ? " titled" : ""}`;
-  return el("a", { class: cls, href: caseLink(tileId(t, p)), style: `background:${t.bg};color:${t.ink || "#fff"}` },
+  const cls = `tile w${t.span}${t.tall ? " tall" : ""}${t.fit === "cover" ? " cover" : ""}${t.title ? " titled" : ""}${t.shot ? " shot" : ""}`;
+  return el("a", { class: cls, href: caseLink(t.story), style: `background:${t.bg};color:${t.ink || "#fff"}` },
     t.title && el("h3", {}, t.title + " ›"),
     t.sub && el("p", {}, t.sub),
-    t.img && t.img.endsWith(".mp4")
+    t.big
+      ? el("strong", { class: "big" }, t.big)
+      : t.img.endsWith(".mp4")
       ? loop(t.img, t.alt || t.title)
-      : t.img
-      ? el("img", { src: IMG + t.img, alt: t.alt || t.title || "", loading: "lazy" })
-      : el("div", { class: "placeholder slot" }, el("span", {}, "picture to come")));
+      : el("img", { src: IMG + t.img, alt: t.alt ?? t.title, loading: "lazy" }));
 }
 
-// A screenshot if the project has one, otherwise a labelled placeholder.
+// Projects without a screenshot are a card of words only.
 function cover(p) {
   const c = COVERS[p.id];
-  return c
-    ? el("div", { class: "cover-art", style: `background:${c.bg}` }, el("img", { src: IMG + c.img, alt: "", loading: "lazy" }))
-    : el("div", { class: "cover-art placeholder" }, el("span", {}, "picture to come"));
+  return c && el("div", { class: "cover-art", style: `background:${c.bg}` }, el("img", { src: IMG + c.img, alt: "", loading: "lazy" }));
 }
 
 const showcase = (p) =>
@@ -74,46 +70,26 @@ const shot = (i) => el("img", { src: i.src || i.img, alt: i.alt, loading: "lazy"
 function block(b) {
   if (b.h) return el("h2", {}, b.h);
   if (b.p) return el("p", {}, b.p);
-  if (b.todo) return el("p", { class: "todo" }, "To come: " + b.todo);
   if (b.caption) return el("p", { class: "caption" }, b.caption);
   if (b.img) return el("figure", {}, shot(b));
   if (b.row) return el("div", { class: "row" }, ...b.row.map(shot));
   if (b.screen) return el("div", { class: "screen", style: `background:${b.bg}` }, el("img", { src: b.screen, alt: b.alt }));
-  if (b.placeholder) return el("div", { class: "placeholder big" }, el("span", {}, "picture to come"));
   if (b.link) return el("p", { class: "out" }, el("a", { class: "button", href: b.url }, b.link + " ›"));
   const video = el("video", { src: b.video, controls: "", loop: "", playsinline: "", autoplay: "" });
   video.muted = true;
   return el("div", { class: "split" }, el("p", {}, b.split), video);
 }
 
-// The outline every unwritten case study shows until a real one is added.
-const OUTLINE = [
-  ["The problem", "What needed solving, and who it was for."],
-  ["Design decisions", "The choices that shaped it, with sketches or before and after."],
-  ["Building it", "One interesting technical challenge and how it was solved."],
-  ["Looking back", "Where it stands now, and what I would change."],
-].flatMap(([h, text]) => [{ h }, { todo: text }]);
-
-// Written case studies come from stories.js. Any other card gets one built from what the
-// project already says about itself, ready to be replaced by a written one with the same id.
+// Written case studies come from stories.js. A card without one gets a page built from what the project says about itself.
 function findStudy(id) {
   const written = STORIES.find((x) => x.id === id);
   if (written) return { ...written, project: byId(written.project) };
-  for (const p of PROJECTS) {
-    const t = p.tiles.find((t) => tileId(t, p) === id);
-    if (t && FEATURED.includes(p.id))
-      return { project: p, title: t.title, lead: p.line, tech: p.tags.join(", "), blocks: [
-        t.img ? { screen: IMG + t.img, bg: t.bg, alt: t.alt || t.title } : { placeholder: true },
-        ...OUTLINE,
-      ] };
-    if (p.id === id)
-      return { project: p, title: p.name, lead: p.line, tech: p.tags.join(", "), blocks: [
-        ...p.about.map((text) => ({ p: text })),
-        COVERS[p.id] ? { screen: IMG + COVERS[p.id].img, bg: COVERS[p.id].bg, alt: p.name } : { placeholder: true },
-        ...OUTLINE,
-        ...(p.links || []).map((l) => ({ link: l.label, url: l.url })),
-      ] };
-  }
+  const p = byId(id);
+  if (p)
+    return { project: p, title: p.name, lead: p.line, tech: p.tags.join(", "), blocks: [
+      ...p.about.map((text) => ({ p: text })),
+      ...(p.links || []).map((l) => ({ link: l.label, url: l.url })),
+    ] };
 }
 
 const page = document.getElementById("case-study");
