@@ -90,9 +90,10 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .tile video, .tile img { flex: none; width: min(78%, 260px); height: auto; margin-top: 18px; transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .tile.cover video, .tile.cover img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top; }
 .tile.cover video { object-position: bottom; }
+.tile.cover.w6 img { object-position: center; }
 .tile.shot img { border-radius: 24px; }
+.tile.phone img { border: 6px solid #0b0b0b; border-radius: 40px; box-shadow: 0 0 0 1px #555; }
 .tile.w4 img { width: min(82%, 440px); }
-.tile .big { flex: 1; display: flex; align-items: center; justify-content: center; padding: 0 20px 20px; font-weight: 400; font-size: clamp(52px, 7vw, 92px); line-height: 1; text-align: center; }
 
 .cards { grid-auto-rows: minmax(150px, auto); }
 .card { display: flex; flex-direction: column; background: var(--card); border-radius: 28px; overflow: hidden; transition: transform .7s cubic-bezier(.22,1,.36,1); }

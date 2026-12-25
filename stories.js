@@ -177,6 +177,8 @@ const STORIES = [
       { p: "GymApp suggests loads and warns when a lift has stalled. To check that advice, I ran the app's own code against simulated lifters whose true strength I controlled." },
       { h: "What It Found" },
       { p: "The stall warning appeared in about 30–45% of sessions for lifters who were getting stronger. It could even appear straight after a successful increase." },
+      { img: "img/gym-progress.webp", alt: "An estimated one rep max rising over three months" },
+      { caption: "A lift that is plainly moving should never be called stalled." },
       { h: "What Changed" },
       { p: "Three flat sessions is just normal day-to-day noise. The warning now needs at least five, spread over three weeks, and a lift whose load has gone up is never flagged." },
       { p: "The goal was trust: the app should not nag, and should not overrule what you chose to do." },

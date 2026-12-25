@@ -25,13 +25,11 @@ function loop(file, label) {
 }
 
 function tile(t, p) {
-  const cls = `tile w${t.span}${t.tall ? " tall" : ""}${t.fit === "cover" ? " cover" : ""}${t.title ? " titled" : ""}${t.shot ? " shot" : ""}`;
+  const cls = `tile w${t.span}${t.tall ? " tall" : ""}${t.fit === "cover" ? " cover" : ""}${t.title ? " titled" : ""}${t.shot ? " shot" : ""}${t.phone ? " shot phone" : ""}`;
   return el("a", { class: cls, href: caseLink(t.story), style: `background:${t.bg};color:${t.ink || "#fff"}` },
     t.title && el("h3", {}, t.title + " ›"),
     t.sub && el("p", {}, t.sub),
-    t.big
-      ? el("strong", { class: "big" }, t.big)
-      : t.img.endsWith(".mp4")
+    t.img.endsWith(".mp4")
       ? loop(t.img, t.alt || t.title)
       : el("img", { src: IMG + t.img, alt: t.alt ?? t.title, loading: "lazy" }));
 }
@@ -58,7 +56,7 @@ if (featured) {
   document.getElementById("photo").src = IMG + PHOTO;
   featured.append(...FEATURED.map((id) => showcase(byId(id))));
 
-  const others = PROJECTS.filter((p) => !FEATURED.includes(p.id));
+  const others = PROJECTS.filter((p) => !p.hidden && !FEATURED.includes(p.id));
   document.getElementById("others").append(...others.map((p) => card(p, 3)));
 
   // The bentos are built after the page loads, so jump to the linked section now.
