@@ -50,6 +50,7 @@ if (featured) {
 const shot = (i) => el("img", { src: i.src || i.img, alt: i.alt, loading: "lazy" });
 
 function block(b) {
+  if (b.q) return el("section", { class: "qa" }, el("h2", {}, b.q), ...b.a.map((t) => el("p", {}, t)));
   if (b.h) return el("h2", {}, b.h);
   if (b.p) return el("p", {}, b.p);
   if (b.caption) return el("p", { class: "caption" }, b.caption);

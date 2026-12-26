@@ -98,16 +98,16 @@ const STORIES = [
     platform: "iOS",
     tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { h: "Why I Built It" },
-      { p: "The free trackers I tried didn't offer the progression or the flexibility I wanted, like training across more than one gym. I was changing how I logged to fit the app, when it should have been the other way round." },
-      { p: "The smarter apps had the opposite problem. They felt cluttered and disruptive, and their cleverness took away the focus I go to the gym for." },
-      { h: "Make the Call" },
-      { p: "GymApp learns from what you lift and sets up the next workout itself. The weight and reps are already in the row. There's no popup to accept." },
+      { q: "Why did you build it?", a: [
+        "I've always found that many free tracking apps didn't offer the progression systems and flexibility, such as multiple gyms, to train the way I wanted to. I'd have to adjust how I was logging my workout to fit the app, not vice versa.",
+        "I also found that other apps that did offer smart features felt cluttered or disruptive, their 'smartness' taking away from the simple, out-of-mind experience I wanted, to feel focused at the gym.",
+      ] },
       { screen: "img/gym-exercise.webp", bg: "#4a1718", alt: "An exercise page leading with the last weight lifted" },
-      { h: "Explain When Asked" },
-      { p: "When a lift has stalled and the app lowers the load, the exercise gets one small tag. Tap it for the reason and the history behind it. Ignore it and nothing interrupts you." },
-      { h: "Let Them Overrule" },
-      { p: "A target is a starting point. Change the numbers, or switch suggestions off for any exercise in a routine. Peace of mind shouldn't cost you control." },
+      { q: "So how should a smart app behave?", a: [
+        "GymApp is intentionally discreet. It adjusts your workout from learned behaviours to help you keep peace of mind that you're training optimally, without overloading you with popups and suggestions.",
+        "We always favoured making the right decision for the user, offering an explanation if wanted, and allowing them to overrule, rather than constant suggestions and asks. Peace of mind without the loss of autonomy.",
+      ] },
+      { caption: "A stalled lift gets one small tag that opens the reason. Any target can be changed, and suggestions can be switched off for an exercise." },
     ],
   },
   {
@@ -118,18 +118,25 @@ const STORIES = [
     platform: "iOS",
     tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { p: "I wanted Home to truly feel like the starting point for using the app. Its layout has a chronology: past workouts lead up to what I'll do today, then the week as a whole." },
-      { h: "History Above" },
-      { p: "History isn't tucked away on another tab. It sits directly above today, one scroll up, coloured by what you trained. It's quick to reach, and it makes your time in the gym feel continuous." },
-      { p: "It used to be a separate page. I removed it and moved everything into the calendar." },
-      { h: "A Stack, Not a Schedule" },
-      { p: "The active program works like a smart stack: what you're most likely to want is on top. But gym weeks aren't perfect. Sometimes you skip a routine or jump to another day, so the others peek in beside it and every card has its own Start." },
-      { p: "An early design asked whether to skip the next routine when you started a different one. I removed the question. The app nudges, and you decide." },
-      { h: "What Needs Work" },
-      { p: "Weekly sets answer two questions without any reading: what should I focus on today, and which muscles still need training? Each bar is measured against that muscle's own target." },
-      { p: "Keeping them topped up through the week is rewarding. A met bar dims and takes a checkmark, so your eye goes to what's left." },
-      { h: "What Didn't Make It" },
-      { p: "I tried cards for weekly stats, readiness and daily briefings. They were clutter, so they went. So did a Start bar pinned to the screen." },
+      { q: "What should Home be?", a: [
+        "I wanted Home to truly feel like the starting point for how a user interacts with the app.",
+      ] },
+      { q: "Why does history sit above today?", a: [
+        "Its layout has a chronology to it: my past workouts are on the page, leading up to what I will do today and my week overview.",
+        "It has both an ease of use and speed to navigate, as well as a more thematic sense of your gym journey feeling continuous. My history is not tucked away, it leads directly up to today.",
+      ] },
+      { caption: "History used to be a separate page. It now lives only in the calendar above Home." },
+      { q: "How does the active program work?", a: [
+        "I wanted the active program to act as a smart stack: what I want should be on top.",
+        "But people and their gym schedules aren't always perfect. Sometimes I want to skip a routine or jump to a different day in my program, and it should be easy to do so.",
+        "It's another example of how the app subtly and unobtrusively nudges you on the right path, but never forces or restricts your own decision making.",
+      ] },
+      { caption: "An early design asked whether to skip the next routine when you started another. That question was removed." },
+      { q: "Why show weekly sets here?", a: [
+        "The bars are a simple way of keeping the user informed. What should I focus on today? Which muscles need training?",
+        "And it's rewarding to keep those bars topped up as I work out through the week.",
+      ] },
+      { caption: "Tried and cut: cards for weekly stats, readiness and briefings, and a Start bar pinned to the screen." },
     ],
   },
   {
