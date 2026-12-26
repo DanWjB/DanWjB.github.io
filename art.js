@@ -121,15 +121,17 @@ function medal(cls, value, caption, tint, foil, at, lag) {
 
 // ---- GymApp: generated covers, after GeneratedCover.swift. Swells climbing over a gradient, coloured by muscle. ----
 
+let covers = 0;
 function coverArt(name, muscles, hue, cls) {
+  const id = `c${++covers}`;
   const tone = (s, l, h = 0) => `hsl(${hue + h} ${s}% ${l}%)`;
   const ribbon = (y, lit, body, i) =>
-    `<linearGradient id="${name}${i}" x1=".4" y1=".4" x2=".6" y2=".8"><stop stop-color="${lit}"/><stop offset="1" stop-color="${body}"/></linearGradient>
-     <path transform="rotate(-20 50 ${y})" d="M-35 ${y}C25 ${y + 36} 75 ${y - 36} 135 ${y}V190H-35Z" fill="url(#${name}${i})" style="filter:drop-shadow(0 -2px 6px #0007)"/>`;
+    `<linearGradient id="${id}${i}" x1=".4" y1=".4" x2=".6" y2=".8"><stop stop-color="${lit}"/><stop offset="1" stop-color="${body}"/></linearGradient>
+     <path transform="rotate(-20 50 ${y})" d="M-35 ${y}C25 ${y + 36} 75 ${y - 36} 135 ${y}V190H-35Z" fill="url(#${id}${i})" style="filter:drop-shadow(0 -2px 6px #0007)"/>`;
   const box = div(`album ${cls}`);
   box.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-    <linearGradient id="${name}g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${tone(80, 20)}"/><stop offset="1" stop-color="${tone(85, 55, 18)}"/></linearGradient>
-    <rect width="100" height="100" fill="url(#${name}g)"/>
+    <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${tone(80, 20)}"/><stop offset="1" stop-color="${tone(85, 55, 18)}"/></linearGradient>
+    <rect width="100" height="100" fill="url(#${id}g)"/>
     ${ribbon(54, tone(85, 58, 16), tone(75, 42), 1)}${ribbon(74, tone(80, 50), tone(80, 30), 2)}${ribbon(94, tone(75, 40), tone(85, 18), 3)}
   </svg><b>${name}</b><span>${muscles}</span>`;
   return box;
@@ -255,6 +257,31 @@ const ART = {
       div("target", el("b", {}, "72.5"), el("i", {}, "kg"), el("b", {}, "8"), el("i", {}, "reps")),
       div("why", el("p", {}, "No progress over the last 4 sessions. Next time the load drops from 80 to 72.5 kg."))));
     animate(node, (s) => node.classList.toggle("open", STILL || s % 7 > 3), 4);
+    return node;
+  },
+
+  // Home as one line through time: finished days above, today's stack, then the week's sets.
+  "gym-home": () => {
+    const hues = { p: "#de5454", u: "#4078d1", l: "#42a85c" };
+    const past = "p.u.l..p.u.l..p.u.";
+    const days = [...past].map((d) => el("i", d === "." ? {} : { class: "done", style: `--c:${hues[d]}` }));
+    const cards = [["LEGS", "Quads · Glutes", 138, "back"], ["PULL", "Back · Biceps", 217, "mid"], ["PUSH", "Chest · Triceps", 0, "top"]].map((c) => coverArt(...c));
+    cards[2].append(el("em", {}, "▶ Start"));
+    const bars = [["Chest", 0.55, 1, "#de5454"], ["Back", 1, 1, "#4078d1"], ["Delts", 0.7, 0.7, "#ed805c"], ["Quads", 1, 1, "#42a85c"], ["Biceps", 0.4, 0.4, "#619adb"], ["Triceps", 0.3, 0.65, "#db667a"]]
+      .map(([name, now, then, c]) => div("bar", div("well", el("i", { style: `--now:${now};--then:${then};--c:${c}` }), el("em", {}, "✓")), el("span", {}, name)));
+    const node = div("art home", div("timeline",
+      div("calendar", ...days, el("i", { class: "today" })),
+      div("stack", ...cards),
+      div("bars", ...bars)));
+    // A workout lands: the bars rise, and any that reach their target dim and take a tick.
+    animate(node, (s) => {
+      const logged = STILL || s % 7 > 3;
+      node.classList.toggle("logged", logged);
+      bars.forEach((bar) => {
+        const fill = bar.querySelector("i").style;
+        bar.classList.toggle("met", +fill.getPropertyValue(logged ? "--then" : "--now") >= 1);
+      });
+    }, 4);
     return node;
   },
 

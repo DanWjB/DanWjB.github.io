@@ -220,7 +220,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .album.mid { margin-left: -20cqmin; rotate: -9deg; top: 39cqh; }
 @media (hover: hover) { a.tile:hover .album.back { margin-left: 30cqmin; rotate: 14deg; } a.tile:hover .album.mid { margin-left: -28cqmin; rotate: -13deg; } }
 
-.quiet, .machine, .chart, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
+.home, .quiet, .machine, .chart, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
 .glass { position: absolute; left: 50%; translate: -50% 0; top: 34cqh; width: min(88cqw, 420px); padding: 4cqh 18px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 24px 60px #0000002e; }
 .glass .name { display: flex; align-items: center; gap: 10px; font-size: 21px; margin-bottom: 8px; }
 .glass .name span { font-size: 12px; font-weight: 600; background: #ff9f0a26; color: #9a5700; padding: 4px 10px; border-radius: 20px; }
@@ -298,6 +298,29 @@ a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
 .note .why p { font-family: system-ui, -apple-system, sans-serif; font-style: normal; line-height: 1.45; overflow: hidden; min-height: 0; margin: 0; font-size: 14px; color: #a1a1a6; }
 .quiet.open .why { grid-template-rows: 1fr; opacity: 1; }
 @media (max-width: 760px) { .note { right: auto; left: 50%; translate: -50% 0; top: 46cqh; width: 88cqw; } }
+.timeline { position: absolute; font-size: min(1.65cqh, 3cqw); width: 30em; right: 12cqw; bottom: 2.5em; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: .9em 0; justify-items: center; -webkit-mask: linear-gradient(transparent, #000 90%); mask: linear-gradient(transparent, #000 90%); }
+.calendar i { width: 2.5em; height: 2.5em; border-radius: 50%; background: #1f1f23; }
+.calendar i.done { background: var(--c); }
+.calendar i.today { box-shadow: inset 0 0 0 .22em #fff; background: none; }
+.stack { position: relative; height: 18em; margin-top: 1.5em; }
+.stack .album { width: 16em; top: 0; margin: 0; font-size: inherit; border-radius: 1.6em; box-shadow: 0 1em 2em #000c; }
+.stack .album b { font-size: 3.8em; left: .3em; bottom: .6em; }
+.stack .album span { font-size: 1.1em; left: 1.1em; bottom: .7em; }
+.stack .album.back { left: 74%; rotate: none; scale: .86; opacity: .6; }
+.stack .album.mid { left: 26%; rotate: none; scale: .86; opacity: .6; }
+.stack .album em { position: absolute; right: 1em; top: 1em; font-style: normal; font-size: 1.1em; font-weight: 700; background: #fff; color: #000; padding: .45em 1.1em; border-radius: 3em; }
+.bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: .8em; margin-top: 2em; text-align: center; font-size: 1em; }
+.well { position: relative; height: 8em; border-radius: .9em; background: #1f1f23; overflow: hidden; }
+.well i { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--now) * 100%); background: var(--c); transition: height 1s cubic-bezier(.22,1,.36,1), opacity .5s; }
+.home.logged .well i { height: calc(var(--then) * 100%); }
+.well em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 1.8em; font-weight: 800; opacity: 0; transition: opacity .5s; }
+.bar.met .well i { opacity: .4; }
+.bar.met .well em { opacity: 1; }
+.bar span { display: block; margin-top: .5em; font-size: 1.05em; color: #8e8e93; }
+.hero .timeline { right: auto; left: 50%; translate: -50% 0; }
+@media (min-width: 761px) { .tile .timeline { font-size: min(2.1cqh, 3cqw); right: 10cqw; bottom: 2em; } }
+@media (max-width: 760px) { .timeline { right: auto; left: 50%; translate: -50% 0; bottom: 1.5em; } }
 @media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; transition: none !important; } }
 /* A wide tile becomes a narrow one on a phone. */
 @media (max-width: 760px) {
