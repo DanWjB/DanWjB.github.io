@@ -65,9 +65,9 @@ const PROJECTS = [
       "A compass bar and an isometric map, each useful alone and better together.",
     ],
     tiles: [
-      { story: "isomap", title: "Drawing a world from above", bg: "#0b1626", span: 4, tall: true },
-      { story: "compass", title: "Finding your way at a glance", bg: "#25365a", span: 2 },
-      { story: "fair-play", title: "Choosing what not to show", bg: "#c0d8ff", ink: "#000", span: 2 },
+      { story: "isomap", title: "Your world, from a new angle", sub: "A map that still feels like Minecraft", bg: "#0b1626", span: 4, tall: true },
+      { story: "compass", title: "Out of the way", bg: "#25365a", span: 2 },
+      { story: "fair-play", title: "Left to discover", bg: "#c0d8ff", ink: "#000", span: 2 },
     ],
   },
   {
