@@ -230,6 +230,11 @@ const STORIES = [
         "You should learn about your world through your own discoveries and interactions, not by staring at a user interface.",
         "Isometric Map strikes that balance. It encourages and rewards players for expanding their worlds and building interconnected settlements and locations, without detracting from the diegetic nature of Minecraft's interactions and gameplay.",
       ] },
+      { q: "What was the hardest call?", a: [
+        "Marking structures you've seen is great for exploring, but many servers ban mods that locate them.",
+        "A warning would have been the easy route, but it leaves the banned behaviour one toggle away. So on servers, RPG Compass doesn't scan for structures at all.",
+        "Claims are still marked, because that only reads what the server has already chosen to show you.",
+      ] },
       { h: "Where the Line Sits" },
       { p: "Hostile mobs and other players never appear. The cave view shows only what is near where you have been, so it isn't an x-ray." },
     ],
