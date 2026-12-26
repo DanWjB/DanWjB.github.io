@@ -35,6 +35,7 @@ const PROJECTS = [
       "Every screen answers to one rule: collections look like Apple Music, measurements of you look like Fitness.",
     ],
     tiles: [
+      { story: "gym-quiet", title: "Peace of mind, not notifications", sub: "It makes the call. You can always overrule it.", bg: "#101012", span: 6 },
       { story: "gym-design", title: "One rule for every screen", sub: "Music for your things, Fitness for your numbers", bg: "#2a0b0d", span: 4, tall: true },
       { story: "gym-medals", title: "Records that feel earned", bg: "#000", span: 2 },
       { story: "gym-covers", title: "Artwork without photos", bg: "#161618", span: 2 },

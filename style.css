@@ -220,7 +220,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .album.mid { margin-left: -20cqmin; rotate: -9deg; top: 39cqh; }
 @media (hover: hover) { a.tile:hover .album.back { margin-left: 30cqmin; rotate: 14deg; } a.tile:hover .album.mid { margin-left: -28cqmin; rotate: -13deg; } }
 
-.machine, .chart, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
+.quiet, .machine, .chart, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
 .glass { position: absolute; left: 50%; translate: -50% 0; top: 34cqh; width: min(88cqw, 420px); padding: 4cqh 18px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 24px 60px #0000002e; }
 .glass .name { display: flex; align-items: center; gap: 10px; font-size: 21px; margin-bottom: 8px; }
 .glass .name span { font-size: 12px; font-weight: 600; background: #ff9f0a26; color: #9a5700; padding: 4px 10px; border-radius: 20px; }
@@ -285,6 +285,19 @@ a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
 .book .page i { display: inline-block; width: 8px; height: 2px; background: #2b2118; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+.note { font-family: system-ui, -apple-system, sans-serif; font-style: normal; text-align: left; position: absolute; right: 7cqw; top: 50%; translate: 0 -50%; width: min(42cqw, 400px); padding: 20px 24px; border-radius: 26px; background: #1f1f22; border: 1px solid #ffffff17; box-shadow: 0 24px 60px #000a; color: #fff; }
+.note * { font-family: inherit; font-style: normal; }
+.note .target { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.note .name { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
+.note .name span { font-size: 12px; font-weight: 600; color: #ff9f0a; background: #ff9f0a22; border-radius: 20px; padding: 4px 11px; transition: background .4s, color .4s; }
+.quiet.open .name span { background: #ff9f0a; color: #000; }
+.target { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.target b { font-size: 46px; line-height: 1.1; }
+.target i { font-style: normal; color: #8e8e93; margin-right: 16px; }
+.why { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1), opacity .6s; }
+.note .why p { font-family: system-ui, -apple-system, sans-serif; font-style: normal; line-height: 1.45; overflow: hidden; min-height: 0; margin: 0; font-size: 14px; color: #a1a1a6; }
+.quiet.open .why { grid-template-rows: 1fr; opacity: 1; }
+@media (max-width: 760px) { .note { right: auto; left: 50%; translate: -50% 0; top: 46cqh; width: 88cqw; } }
 @media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; transition: none !important; } }
 /* A wide tile becomes a narrow one on a phone. */
 @media (max-width: 760px) {

@@ -248,6 +248,16 @@ function compassBar() {
 // ---- The compositions, by story id. ----
 
 const ART = {
+  // One filled-in set and one small tag. The reason only unfolds when the tag is opened.
+  "gym-quiet": () => {
+    const node = div("art quiet", div("note",
+      div("name", el("b", {}, "Bench Press"), el("span", {}, "stalled")),
+      div("target", el("b", {}, "72.5"), el("i", {}, "kg"), el("b", {}, "8"), el("i", {}, "reps")),
+      div("why", el("p", {}, "No progress over the last 4 sessions. Next time the load drops from 80 to 72.5 kg."))));
+    animate(node, (s) => node.classList.toggle("open", STILL || s % 7 > 3), 4);
+    return node;
+  },
+
   "gym-design": () => div("art fan",
     phone("gym-program.webp", "left"), phone("gym-weekly-sets.webp", "right"), phone("gym-exercise.webp", "front")),
 
