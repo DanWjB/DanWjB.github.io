@@ -129,6 +129,12 @@ const STORIES = [
         "And it's rewarding to keep those bars topped up as I work out through the week.",
       ] },
       { detail: "bars" },
+      { q: "What did you try that didn't work?", a: [
+        "When developing GymApp it was easy to get carried away with showing statistics and insights. That information is always nice to have, but it can muddy the water of what's truly important when it comes to making informed, confident decisions.",
+        "Trust is always at the core of my designs. When an app dumps a load of information on you, it can feel as if it's saying, “I can't interpret all this, you sort it out.”",
+        "When an app is quiet, and deliberate about what it calls your attention to, you can feel that it knows what's meaningful and has your best interest in mind.",
+      ] },
+      { pull: "“I can't interpret all this, you sort it out.”" },
       { caption: "Tried and cut: cards for weekly stats, readiness and briefings, and a Start bar pinned to the screen." },
     ],
   },
