@@ -216,7 +216,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .album b { bottom: 7cqmin; font-size: 14cqmin; font-weight: 900; font-stretch: condensed; letter-spacing: -.02em; line-height: 1; }
 .album span { bottom: 3cqmin; font-size: 3.6cqmin; opacity: .85; }
 
-.home, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
+.home, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
 
 
 
@@ -227,19 +227,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .mood canvas { position: absolute; inset: 0; }
 
 .device img { width: min(84cqw, 54cqh); left: 50%; translate: -50% 0; top: 24cqh; filter: drop-shadow(0 20px 30px #0005); }
-.wall { perspective: 700px; }
-.wall img { width: 230cqw; left: -50cqw; top: 12cqh; transform: rotateX(32deg) rotateZ(-14deg); border-radius: 12px; }
-.wall img + img { left: -10cqw; top: 58cqh; }
 
-.disc { position: absolute; width: 36cqmin; height: 36cqmin; top: 33cqh; border-radius: 50%; background: linear-gradient(135deg, #ff9f0a, #ff9f0a59); border: 1.5px solid #ffffff66; box-shadow: 0 0 40px #ff9f0a55; }
-.disc.taken { left: calc(30% - 18cqmin); }
-.disc.missed { left: calc(70% - 18cqmin); }
-.pill { position: absolute; inset: 38% 22%; border-radius: 40px; background: linear-gradient(90deg, #fff 50%, #ffd9a0 50%); rotate: -40deg; }
-.disc em { position: absolute; right: -1cqmin; bottom: -1cqmin; width: 13cqmin; height: 13cqmin; border-radius: 50%; display: grid; place-items: center; font: 800 8cqmin system-ui; color: #fff; background: #30d158; border: 3px solid #1a1208; }
-.disc.missed em { background: #ff453a; }
-.disc span { position: absolute; top: 108%; width: 100%; text-align: center; font-weight: 600; font-size: 15px; color: #fff; }
-.severity { position: absolute; inset: auto 0 7cqh; display: flex; justify-content: center; gap: 8px; }
-.severity span { font-size: 13px; font-weight: 600; color: #fff; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); border-radius: 20px; padding: 5px 12px; }
 
 .island .glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 65%, #2f6fb8aa, transparent); }
 .island .land { width: min(92cqw, 122cqh); left: 50%; top: 58%; translate: -50% -50%; filter: drop-shadow(0 40px 30px #000a); animation: float 7s ease-in-out infinite alternate; }
@@ -286,6 +274,12 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .art.capture.red img { width: min(64cqw, 340px); }
 .art.capture.sets img { width: min(64cqw, 104cqh, 440px); top: 33cqh; }
 @media (max-width: 760px) { .art.capture.sets img,  .art.capture img, .art.capture.red img { width: 90cqw; top: 46cqh; } }
+@container (max-height: 360px) {
+  .device img { top: 35cqh; width: min(56cqw, 280px); }
+  .mood .mood-ui { top: 36cqh; }
+  .mood .track { margin-top: 10px; }
+}
+.clip { display: block; width: 100%; margin-top: 40px; border-radius: 28px; }
 @media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; transition: none !important; } }
 /* A wide tile becomes a narrow one on a phone. */
 @media (max-width: 760px) {

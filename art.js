@@ -89,10 +89,10 @@ function moodWave() {
         const a = (px / w) * waves + phase + shift;
         // Smooth above neutral, jagged below it.
         const v = mood < 0 ? Math.abs(((a * 1.5) % (Math.PI * 2)) - Math.PI) / Math.PI * 2 - 1 : Math.sin(a);
-        g.lineTo(px, h * 0.6 + taper * height * v);
+        g.lineTo(px, h * (h < 360 ? 0.78 : 0.6) + taper * height * v);
       }
       g.lineTo(w, h);
-      const fill = g.createLinearGradient(0, h * 0.45, 0, h);
+      const fill = g.createLinearGradient(0, h * (h < 360 ? 0.65 : 0.45), 0, h);
       fill.addColorStop(0, `rgba(${rgb},${alpha})`);
       fill.addColorStop(1, `rgba(${rgb},0)`);
       g.fillStyle = fill;
@@ -204,13 +204,7 @@ const ART = {
 
   "home-page": () => div("art device", picture("q2a3r75i6xbAenJk8gjxfnIRCI.webp")),
 
-  "journal": () => div("art device", picture("3FEpFap4MZzWITPpjA7Hmqjgycw.webp")),
-
-  "figma": () => div("art wall", ...[0, 1].map(() => picture("wyh9KzPWqZ77GS4qtngaed6QxI.webp"))),
-
-  "medication": () => div("art meds",
-    ...["taken", "missed"].map((state) => div(`disc ${state}`, div("pill"), el("em", {}, state === "taken" ? "✓" : "!"), el("span", {}, state === "taken" ? "Taken" : "Missed"))),
-    div("severity", ...[["Mild", "#0a84ff"], ["Moderate", "#8e8e93"], ["Severe", "#ff9f0a"]].map(([t, c]) => el("span", { style: `--c:${c}` }, t)))),
+  "onco-why": () => div("art device", picture("3FEpFap4MZzWITPpjA7Hmqjgycw.webp")),
 
   "isomap": () => div("art island", div("glow"), picture("isomap-terrain.webp", "land")),
 

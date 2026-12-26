@@ -54,6 +54,11 @@ function block(b) {
   if (b.pull) return el("blockquote", {}, b.pull);
   // One part of the Home artwork, with the rest dimmed.
   if (b.detail) return el("div", { class: `detail on-${b.detail}` }, ART["gym-home"]());
+  if (b.clip) {
+    const clip = el("video", { class: "clip", src: b.clip, controls: "", loop: "", playsinline: "", autoplay: "" });
+    clip.muted = true;
+    return clip;
+  }
   if (b.q) return el("section", { class: "qa" }, el("h2", {}, b.q), ...b.a.map((t) => el("p", {}, t)));
   if (b.h) return el("h2", {}, b.h);
   if (b.p) return el("p", {}, b.p);

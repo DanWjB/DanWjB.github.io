@@ -50,11 +50,9 @@ const PROJECTS = [
       "My university dissertation: an iPhone app that brings medication, mood, symptoms and a journal into one calm timeline.",
     ],
     tiles: [
-      { story: "mood-wave", title: "Showing a feeling", sub: "A feeling isn't one of five faces", bg: "#111014", span: 4, tall: true },
-      { story: "home-page", title: "Only today", bg: "#dff3f8", ink: "#000", span: 2, tall: true },
-      { story: "figma", title: "Layout before style", bg: "#1b1b1d", span: 2 },
-      { story: "medication", title: "Never colour alone", bg: "#1a1208", span: 2 },
-      { story: "journal", title: "Room for context", bg: "#d9d5ce", ink: "#000", span: 2 },
+      { story: "onco-why", title: "A place to reflect", sub: "Why it shouldn't feel clinical", bg: "#d9d5ce", ink: "#000", span: 3 },
+      { story: "home-page", title: "One day at a time", sub: "Designing the Today page", bg: "#dff3f8", ink: "#000", span: 3, tall: true },
+      { story: "mood-wave", title: "A feeling in motion", sub: "Mood as a wave, not a face", bg: "#111014", span: 3 },
     ],
   },
   {
