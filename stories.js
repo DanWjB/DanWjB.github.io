@@ -173,7 +173,8 @@ const STORIES = [
       { p: "Each machine keeps its own history, so its targets and stall warnings come only from what you've lifted on it." },
       { p: "A machine you've never used starts at 70% of your usual load, with a small “new machine” tag. There's no calibration screen. Your first two sets adjust the ones that follow." },
       { p: "Starting light costs an easy set. Starting heavy could mean a failed rep, so the mistake is chosen to fall on the safe side." },
-      { caption: "Still to come: learning how two machines compare, and one progress line across them." },
+      { p: "Over time, the app learns how your machines compare, judged against your own strength at the time, so getting stronger isn't mistaken for an easier machine. One bad day can't skew it." },
+      { p: "Your progress stays a single line across every machine, with no false jumps or drops. The weights you logged are never changed, and personal records stay with the machine you set them on." },
     ],
   },
   {
