@@ -38,86 +38,6 @@ function pointer(node) {
 
 const div = (cls, ...kids) => el("div", { class: cls }, ...kids);
 const picture = (file, cls) => el("img", { class: cls, src: IMG + file, alt: "", loading: "lazy" });
-const phone = (file, cls) => div(`phone ${cls}`, picture(file));
-
-// ---- GymApp: the medal. A port of ProfileMedal.metal to WebGL. ----
-
-const MEDAL_SHADER = `
-precision highp float;
-uniform vec2 size, tilt; uniform float foil; uniform vec3 tint;
-float hash21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
-vec3 studio(vec3 d){
-  float up=-d.y; vec3 col=mix(vec3(.26,.26,.28),vec3(.92,.94,.98),smoothstep(-.75,.75,up));
-  vec2 a=d.xy-vec2(-.38,-.5); float box=1.-smoothstep(.12,.3,max(abs(a.x)*.85,abs(a.y)));
-  vec2 b=d.xy-vec2(.62,-.05); float strip=1.-smoothstep(.03,.1,max(abs(b.x)*3.2,abs(b.y)*.55));
-  col+=vec3(1.,.98,.94)*box*1.7+vec3(.9,.95,1.)*strip*1.3;
-  col+=vec3(.2)*(1.-smoothstep(0.,.06,abs(up+.1)));
-  return col;
-}
-void main(){
-  vec2 position=vec2(gl_FragCoord.x, size.y-gl_FragCoord.y);
-  vec2 p=position/size-.5; float r=max(length(p),.0001); vec2 dir=p/r; vec2 t=clamp(tilt,-1.,1.);
-  float u=(r-.455)/.03, g=(r-.355)/.011;
-  float slope=-.8*r+.06*exp(-u*u)*(-2.*u/.03)-.035*exp(-g*g)*(-2.*g/.011);
-  float plate=mix(.3,1.,smoothstep(.22,.4,r));
-  vec3 n=normalize(vec3(-slope*dir*.75*plate,1.));
-  float lathe=sin(r*520.+hash21(floor(dir*90.))*.8);
-  n=normalize(n+vec3(dir*lathe*.012,0.));
-  vec3 v=normalize(vec3(t.x*.6,t.y*.6,1.)); vec3 env=studio(reflect(-v,n));
-  float facing=clamp(dot(n,v),0.,1.); float fresnel=pow(1.-facing,3.);
-  vec3 metal=tint*env*(.8+.4*fresnel)+tint*.12;
-  float lightAngle=atan(t.y+.0001,t.x+.0001), angle=atan(p.y,p.x);
-  float bow=pow(abs(cos(angle-lightAngle)),5.)*smoothstep(.02,.4,r)*(1.-smoothstep(.38,.5,r));
-  metal+=tint*bow*(.1+.28*length(t))*(.85+.15*lathe);
-  float phase=dot(n.xy,vec2(5.,3.))+(1.-n.z)*7.+t.x*.9-t.y*.6+r*1.4;
-  vec3 rainbow=.5+.5*cos(6.28318*(phase+vec3(0.,.33,.67)));
-  float film=foil*clamp(.04+1.1*(1.-n.z)+.15*fresnel,0.,.5);
-  metal=mix(metal,metal*.35+rainbow*(.35+.65*dot(env,vec3(.33))),film);
-  vec2 cell=floor(position/1.7); float h=hash21(cell);
-  float twinkle=fract(h*11.+t.x*1.6+t.y*1.9); vec2 inCell=fract(position/1.7)-.5;
-  float spark=smoothstep(.985,1.,twinkle)*step(.6,h)*(1.-smoothstep(.15,.4,length(inCell)))*foil;
-  metal+=vec3(1.,.97,.92)*spark*.35;
-  metal=metal/(1.+.4*metal); metal=clamp(metal*1.12,0.,1.); metal=max(metal,tint*.3);
-  float a=1.-smoothstep(.495,.5,r);
-  gl_FragColor=vec4(metal*a,a);
-}`;
-
-function medal(cls, value, caption, tint, foil, at, lag) {
-  const canvas = el("canvas");
-  const node = div(`medal ${cls}`, canvas, div("stamp", el("b", {}, value), el("span", {}, caption)));
-  const gl = canvas.getContext("webgl");
-  if (!gl) return node;
-  const program = gl.createProgram();
-  for (const [type, code] of [[gl.VERTEX_SHADER, "attribute vec2 v; void main(){ gl_Position=vec4(v,0.,1.); }"], [gl.FRAGMENT_SHADER, MEDAL_SHADER]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, code);
-    gl.compileShader(s);
-    gl.attachShader(program, s);
-  }
-  gl.linkProgram(program);
-  gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(0);
-  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = (name) => gl.getUniformLocation(program, name);
-  const tilt = [0.3, -0.25];
-  animate(node, (s) => {
-    const [w] = fit(canvas);
-    const want = at.p || [Math.sin(s * 0.7 + lag) * 0.55, Math.cos(s * 0.9 + lag) * 0.4];
-    tilt[0] += (want[0] - tilt[0]) * (STILL ? 0 : 0.08);
-    tilt[1] += (want[1] - tilt[1]) * (STILL ? 0 : 0.08);
-    if (!w) return;
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.uniform2f(u("size"), canvas.width, canvas.height);
-    gl.uniform2f(u("tilt"), tilt[0], tilt[1]);
-    gl.uniform1f(u("foil"), foil);
-    gl.uniform3fv(u("tint"), tint);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    node.style.transform = `perspective(600px) rotateY(${tilt[0] * 9}deg) rotateX(${-tilt[1] * 9}deg)`;
-  });
-  return node;
-}
 
 // ---- GymApp: generated covers, after GeneratedCover.swift. Swells climbing over a gradient, coloured by muscle. ----
 
@@ -285,23 +205,6 @@ const ART = {
     return node;
   },
 
-  "gym-design": () => div("art fan",
-    phone("gym-program.webp", "left"), phone("gym-weekly-sets.webp", "right"), phone("gym-exercise.webp", "front")),
-
-  "gym-medals": () => {
-    const node = div("art medals");
-    const at = pointer(node);
-    node.append(
-      medal("silver", "25", "WORKOUTS", [0.93, 0.94, 0.97], 0.8, at, 2),
-      medal("gold", "119.6", "1RM", [1, 0.76, 0.33], 0.35, at, 0));
-    return node;
-  },
-
-  "gym-covers": () => div("art covers",
-    coverArt("LEGS", "Quads · Glutes", 138, "back"),
-    coverArt("PULL", "Back · Biceps", 217, "mid"),
-    coverArt("PUSH", "Chest · Triceps", 0, "top")),
-
   "gym-machine": () => {
     const row = (n, kg, done) => div(`set${done ? " done" : ""}`, el("i", {}, n), el("span", {}, "40 × 10"), el("b", {}, kg), el("b", {}, "10"), el("em", {}, "✓"));
     const next = [row("2", "40"), row("3", "40")];
@@ -321,23 +224,6 @@ const ART = {
     });
     return node;
   },
-
-  "gym-honest": () => {
-    const lifts = [165, 171.5, 178, 184, 191, 198, 205, 211.5, 219, 226, 232.8];
-    const pts = lifts.map((v, i) => [20 + i * 36, 150 - (v - 160) * 1.6]);
-    const node = div("art chart");
-    node.innerHTML = `<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax meet">
-      <linearGradient id="rise" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#30d158" stop-opacity=".45"/><stop offset="1" stop-color="#30d158" stop-opacity="0"/></linearGradient>
-      <path d="M${pts.join("L")}V170H20Z" fill="url(#rise)"/>
-      <path class="line" d="M${pts.join("L")}" fill="none" stroke="#30d158" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-      ${pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 10 ? 8 : 4}" fill="${i === 10 ? "#ffd60a" : "#fff"}"/>`).join("")}
-    </svg><span class="flag">Stalled?</span>`;
-    return node;
-  },
-
-  "gym-less": () => div("art versus",
-    el("figure", { class: "before" }, phone("gym-program-before.webp", ""), el("figcaption", {}, "Before")),
-    el("figure", { class: "after" }, phone("gym-program.webp", ""), el("figcaption", {}, "After"))),
 
   "mood-wave": moodWave,
 

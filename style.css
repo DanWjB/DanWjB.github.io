@@ -195,36 +195,16 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) { a.tile:hover .art { scale: 1.025; } }
 .hero { position: relative; height: clamp(320px, 60vw, 560px); border-radius: 28px; overflow: hidden; margin: 36px auto 0; max-width: 900px; }
 
-.phone { position: absolute; border: .9cqmin solid #0a0a0c; border-radius: 6.5cqmin; background: #000; overflow: hidden; box-shadow: 0 0 0 1px #6a6a70, 0 3cqmin 7cqmin #0009; }
-.phone img { position: static; width: 100%; }
 
-.fan { background: radial-gradient(70% 65% at 50% 75%, #c2353d, #5a161b 55%, transparent); }
-.fan .phone { width: min(29cqw, 46cqh); top: 34cqh; left: 50%; translate: -50% 0; }
-.fan .front { top: 27cqh; width: min(33cqw, 52cqh); }
-.fan .left { margin-left: -27cqw; rotate: -9deg; }
-.fan .right { margin-left: 27cqw; rotate: 9deg; }
 
-.medals { background: radial-gradient(60% 55% at 55% 68%, #3a2a0c, transparent); }
-.medal { position: absolute; border-radius: 50%; filter: drop-shadow(0 4cqmin 4cqmin #000c); }
-.medal.gold { width: 62cqmin; height: 62cqmin; left: calc(64% - 31cqmin); top: 32cqh; }
-.medal.silver { width: 40cqmin; height: 40cqmin; left: calc(21% - 20cqmin); top: 52cqh; }
-.stamp { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #fff2c7; text-shadow: 0 1px 0 #000b, 0 -1px 0 #0008; font-weight: 800; }
-.stamp b { font-size: 15cqmin; line-height: 1; }
-.stamp span { font-size: 5cqmin; }
-.silver .stamp { color: #f7f7f7; }
-.silver .stamp b { font-size: 11cqmin; }
-.silver .stamp span { font-size: 3.4cqmin; }
 
 .album { position: absolute; width: 56cqmin; aspect-ratio: 1; top: 36cqh; left: 50%; translate: -50% 0; border-radius: 4cqmin; overflow: hidden; box-shadow: 0 3cqmin 6cqmin #000a; color: #fff; transition: translate .7s cubic-bezier(.22,1,.36,1), rotate .7s; }
 .album svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .album b, .album span { position: absolute; left: 4cqmin; font-family: "SF Pro Display", "Helvetica Neue", "Arial Narrow", sans-serif; }
 .album b { bottom: 7cqmin; font-size: 14cqmin; font-weight: 900; font-stretch: condensed; letter-spacing: -.02em; line-height: 1; }
 .album span { bottom: 3cqmin; font-size: 3.6cqmin; opacity: .85; }
-.album.back { margin-left: 22cqmin; rotate: 10deg; top: 40cqh; }
-.album.mid { margin-left: -20cqmin; rotate: -9deg; top: 39cqh; }
-@media (hover: hover) { a.tile:hover .album.back { margin-left: 30cqmin; rotate: 14deg; } a.tile:hover .album.mid { margin-left: -28cqmin; rotate: -13deg; } }
 
-.home, .quiet, .machine, .chart, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
+.home, .quiet, .machine, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
 .glass { position: absolute; left: 50%; translate: -50% 0; top: 34cqh; width: min(88cqw, 420px); padding: 4cqh 18px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 24px 60px #0000002e; }
 .glass .name { display: flex; align-items: center; gap: 10px; font-size: 21px; margin-bottom: 8px; }
 .glass .name span { font-size: 12px; font-weight: 600; background: #ff9f0a26; color: #9a5700; padding: 4px 10px; border-radius: 20px; }
@@ -236,18 +216,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .set.done em { background: #000; color: #fff; }
 .set.moved b:nth-of-type(1) { background: #30d15833; color: #0a6b25; }
 
-.chart svg { position: absolute; left: 4%; bottom: 0; width: 92%; height: 66%; overflow: visible; }
-.chart .line { stroke-dasharray: 1; }
-a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
-@keyframes draw { from { stroke-dashoffset: 1; } }
-.flag { position: absolute; left: 9%; top: 40cqh; font-size: 17px; font-weight: 700; color: #ff9f0a; border: 1.5px dashed #ff9f0a; border-radius: 30px; padding: 6px 16px; opacity: .75; text-decoration: line-through 2px #fff; }
 
-.versus { display: flex; justify-content: center; gap: 8cqw; }
-.versus figure { position: relative; width: min(30cqw, 46cqh); margin-top: 16cqh; }
-.versus .phone { position: relative; border-radius: 34px; border-width: 5px; }
-.versus .before .phone { filter: saturate(.45); opacity: .75; }
-.versus .before { margin-top: 22cqh; }
-.versus figcaption { position: absolute; top: -34px; width: 100%; text-align: center; font-weight: 700; }
 
 .mood .mood-ui { position: absolute; inset: 30cqh 12cqw auto; text-align: center; }
 .mood b { font-size: clamp(22px, 6cqw, 52px); color: #fff; }
@@ -289,7 +258,7 @@ a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
 .book .page i { display: inline-block; width: 8px; height: 2px; background: #2b2118; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-.note { font-family: system-ui, -apple-system, sans-serif; font-style: normal; text-align: left; position: absolute; right: 7cqw; top: 50%; translate: 0 -50%; width: min(42cqw, 400px); padding: 20px 24px; border-radius: 26px; background: #1f1f22; border: 1px solid #ffffff17; box-shadow: 0 24px 60px #000a; color: #fff; }
+.note { font-family: system-ui, -apple-system, sans-serif; font-style: normal; text-align: left; position: absolute; left: 50%; translate: -50% 0; top: 36cqh; width: min(86cqw, 420px); padding: 20px 24px; border-radius: 26px; background: #1f1f22; border: 1px solid #ffffff17; box-shadow: 0 24px 60px #000a; color: #fff; }
 .note * { font-family: inherit; font-style: normal; }
 .note .target { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
 .note .name { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
@@ -301,8 +270,8 @@ a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
 .why { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1), opacity .6s; }
 .note .why p { font-family: system-ui, -apple-system, sans-serif; font-style: normal; line-height: 1.45; overflow: hidden; min-height: 0; margin: 0; font-size: 14px; color: #a1a1a6; }
 .quiet.open .why { grid-template-rows: 1fr; opacity: 1; }
-@media (max-width: 760px) { .note { right: auto; left: 50%; translate: -50% 0; top: 46cqh; width: 88cqw; } }
-.timeline { position: absolute; font-size: min(1.65cqh, 3cqw); width: 30em; right: 12cqw; bottom: 2.5em; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
+@media (max-width: 760px) { .note { top: 44cqh; } }
+.timeline { position: absolute; font-size: min(1.65cqh, 3cqw); width: 30em; left: 50%; translate: -50% 0; bottom: 2em; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
 .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: .9em 0; justify-items: center; -webkit-mask: linear-gradient(transparent, #000 90%); mask: linear-gradient(transparent, #000 90%); }
 .calendar i { width: 2.5em; height: 2.5em; border-radius: 50%; background: #1f1f23; }
 .calendar i.done { background: var(--c); }
@@ -322,16 +291,9 @@ a.tile:hover .chart .line { animation: draw 1.4s ease-out; }
 .bar.met .well i { opacity: .4; }
 .bar.met .well em { opacity: 1; }
 .bar span { display: block; margin-top: .5em; font-size: 1.05em; color: #8e8e93; }
-.hero .timeline { right: auto; left: 50%; translate: -50% 0; }
-@media (min-width: 761px) { .tile .timeline { font-size: min(2.1cqh, 3cqw); right: 10cqw; bottom: 2em; } }
-@media (max-width: 760px) { .timeline { right: auto; left: 50%; translate: -50% 0; bottom: 1.5em; } }
+@media (min-width: 761px) { .tile .timeline { font-size: min(1.85cqh, 3cqw); } }
 @media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; transition: none !important; } }
 /* A wide tile becomes a narrow one on a phone. */
 @media (max-width: 760px) {
-  .versus { gap: 14px; }
-  .versus figure { width: 40cqw; margin-top: 30cqh; }
-  .versus .before { margin-top: 36cqh; }
-  .fan .phone { width: 46cqw; top: 40cqh; }
-  .fan .front { width: 52cqw; top: 34cqh; }
   .cards .card { min-height: 310px; }
 }
