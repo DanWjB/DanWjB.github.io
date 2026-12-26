@@ -162,6 +162,7 @@ const STORIES = [
       { q: "Why does it matter?", a: [
         "Anyone who's worked out at multiple gyms, or even just at a gym with several types of the same machine or cables, knows the numbers on the plates don't always equate to the difficulty of the lift.",
       ] },
+      { screen: "img/gym-equipment.webp", bg: "#3a3a3c", alt: "Choosing which cable stack or machine is in use, mid-workout" },
       { q: "What did you do before?", a: [
         "When I've used other apps in a different gym to usual, I've resorted to guesstimating equivalent numbers, or just refraining from logging a lift to avoid 'messing up' my charts and targets.",
         "So building an app that can adapt itself to this situation is incredibly useful.",

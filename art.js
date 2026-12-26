@@ -170,15 +170,8 @@ function compassBar() {
 // ---- The compositions, by story id. ----
 
 const ART = {
-  // One filled-in set and one small tag. The reason only unfolds when the tag is opened.
-  "gym-quiet": () => {
-    const node = div("art quiet", div("note",
-      div("name", el("b", {}, "Bench Press"), el("span", {}, "stalled")),
-      div("target", el("b", {}, "72.5"), el("i", {}, "kg"), el("b", {}, "8"), el("i", {}, "reps")),
-      div("why", el("p", {}, "No progress over the last 4 sessions. Next time the load drops from 80 to 72.5 kg."))));
-    animate(node, (s) => node.classList.toggle("open", STILL || s % 7 > 3), 4);
-    return node;
-  },
+  // Real captures: what you lifted last time, ready and waiting.
+  "gym-quiet": () => div("art capture red", picture("gym-last-time.webp")),
 
   // Home as one line through time: finished days above, today's stack, then the week's sets.
   "gym-home": () => {
@@ -205,25 +198,7 @@ const ART = {
     return node;
   },
 
-  "gym-machine": () => {
-    const row = (n, kg, done) => div(`set${done ? " done" : ""}`, el("i", {}, n), el("span", {}, "40 × 10"), el("b", {}, kg), el("b", {}, "10"), el("em", {}, "✓"));
-    const next = [row("2", "40"), row("3", "40")];
-    const node = div("art machine", div("glass",
-      div("name", el("b", {}, "Cable Fly"), el("span", {}, "new machine")), row("1", "40", true), ...next));
-    let shown = "";
-    // The first set is logged, then the sets still to do follow it up.
-    animate(node, (s) => {
-      const kg = STILL || s % 6 > 2.4 ? "45" : "40";
-      if (kg === shown) return;
-      shown = kg;
-      for (const r of next) {
-        r.children[2].textContent = kg;
-        r.children[1].textContent = `${kg} × 10`;
-        r.classList.toggle("moved", kg === "45");
-      }
-    });
-    return node;
-  },
+  "gym-machine": () => div("art capture sets", picture("gym-new-machine-sets.webp")),
 
   "mood-wave": moodWave,
 

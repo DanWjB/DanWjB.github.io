@@ -107,7 +107,6 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .screen img { width: min(100%, 340px); height: auto; }
 .out { text-align: center; margin-top: 36px; }
 .button { display: inline-block; background: var(--ink); color: var(--paper); border-radius: 30px; padding: 9px 20px; }
-.note { text-align: center; margin-bottom: 28px; }
 .back { display: inline-block; margin-top: 24px; font-family: var(--serif); font-size: var(--t-lead); line-height: 1.1; color: #0099ff; text-decoration: none; }
 .back svg { display: block; width: .95em; margin-top: 4px; fill: currentColor; }
 .back:hover { text-decoration: underline; text-underline-offset: .22em; }
@@ -133,8 +132,6 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .detail.on-bars { height: 300px; }
 .detail.on-calendar .stack, .detail.on-calendar .bars, .detail.on-stack .calendar, .detail.on-stack .bars, .detail.on-bars .calendar, .detail.on-bars .stack { display: none; }
 .hero .timeline { font-size: min(2.1cqh, 3cqw); }
-.set span { white-space: nowrap; }
-@media (max-width: 760px) { .set { grid-template-columns: 26px 1fr 52px 44px 30px; gap: 6px; } .glass { width: 92cqw; padding-inline: 12px; } }
 .next { display: block; text-align: center; margin: 112px auto 0; padding-top: 40px; border-top: 1px solid #ffffff1f; max-width: 34em; }
 .next span { display: block; color: var(--quiet); font-style: italic; font-family: var(--serif); }
 .next b { display: block; font-size: var(--t-h3); margin-top: 6px; }
@@ -219,17 +216,7 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .album b { bottom: 7cqmin; font-size: 14cqmin; font-weight: 900; font-stretch: condensed; letter-spacing: -.02em; line-height: 1; }
 .album span { bottom: 3cqmin; font-size: 3.6cqmin; opacity: .85; }
 
-.home, .quiet, .machine, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
-.glass { position: absolute; left: 50%; translate: -50% 0; top: 34cqh; width: min(88cqw, 420px); padding: 4cqh 18px; border-radius: 28px; background: #fff; color: #000; box-shadow: 0 24px 60px #0000002e; }
-.glass .name { display: flex; align-items: center; gap: 10px; font-size: 21px; margin-bottom: 8px; }
-.glass .name span { font-size: 12px; font-weight: 600; background: #ff9f0a26; color: #9a5700; padding: 4px 10px; border-radius: 20px; }
-.set { display: grid; grid-template-columns: 26px 1fr 72px 58px 30px; gap: 10px; align-items: center; padding: 5px 0; font-size: 15px; text-align: center; }
-.set i { font-style: normal; font-weight: 700; background: #e9e9ee; border-radius: 50%; width: 26px; height: 26px; line-height: 26px; }
-.set span { color: #6e6e73; font-variant-numeric: tabular-nums; }
-.set b { background: #f0f0f3; border-radius: 10px; padding: 5px 0; transition: background .5s, color .5s; }
-.set em { font-style: normal; width: 28px; height: 28px; line-height: 28px; border-radius: 50%; background: #e9e9ee; color: #aaa; }
-.set.done em { background: #000; color: #fff; }
-.set.moved b:nth-of-type(1) { background: #30d15833; color: #0a6b25; }
+.home, .meds, .flyout, .book, .compass, .mood { font-family: system-ui, -apple-system, sans-serif; }
 
 
 
@@ -273,19 +260,6 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .book .page i { display: inline-block; width: 8px; height: 2px; background: #2b2118; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-.note { font-family: system-ui, -apple-system, sans-serif; font-style: normal; text-align: left; position: absolute; left: 50%; translate: -50% 0; top: 36cqh; width: min(86cqw, 420px); padding: 20px 24px; border-radius: 26px; background: #1f1f22; border: 1px solid #ffffff17; box-shadow: 0 24px 60px #000a; color: #fff; }
-.note * { font-family: inherit; font-style: normal; }
-.note .target { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
-.note .name { display: flex; justify-content: space-between; align-items: center; font-size: 18px; }
-.note .name span { font-size: 12px; font-weight: 600; color: #ff9f0a; background: #ff9f0a22; border-radius: 20px; padding: 4px 11px; transition: background .4s, color .4s; }
-.quiet.open .name span { background: #ff9f0a; color: #000; }
-.target { display: flex; align-items: baseline; gap: 6px; margin-top: 8px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
-.target b { font-size: 46px; line-height: 1.1; }
-.target i { font-style: normal; color: #8e8e93; margin-right: 16px; }
-.why { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .6s cubic-bezier(.22,1,.36,1), opacity .6s; }
-.note .why p { font-family: system-ui, -apple-system, sans-serif; font-style: normal; line-height: 1.45; overflow: hidden; min-height: 0; margin: 0; font-size: 14px; color: #a1a1a6; }
-.quiet.open .why { grid-template-rows: 1fr; opacity: 1; }
-@media (max-width: 760px) { .note { top: 44cqh; } }
 .timeline { position: absolute; font-size: min(1.65cqh, 3cqw); width: 30em; left: 50%; translate: -50% 0; bottom: 2em; color: #fff; font-family: system-ui, -apple-system, sans-serif; }
 .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: .9em 0; justify-items: center; -webkit-mask: linear-gradient(transparent, #000 90%); mask: linear-gradient(transparent, #000 90%); }
 .calendar i { width: 2.5em; height: 2.5em; border-radius: 50%; background: #1f1f23; }
@@ -307,6 +281,11 @@ a.tile .art, .card .art { transition: scale .9s cubic-bezier(.22,1,.36,1); }
 .bar.met .well em { opacity: 1; }
 .bar span { display: block; margin-top: .5em; font-size: 1.05em; color: #8e8e93; }
 @media (min-width: 761px) { .tile .timeline { font-size: min(1.85cqh, 3cqw); } }
+.art.capture img { width: min(84cqw, 400px); left: 50%; translate: -50% 0; top: 34cqh; border-radius: 22px; box-shadow: 0 24px 60px #0006; }
+.art.capture.red { background: radial-gradient(70% 70% at 50% 80%, #a3333a, transparent); }
+.art.capture.red img { width: min(64cqw, 340px); }
+.art.capture.sets img { width: min(64cqw, 104cqh, 440px); top: 33cqh; }
+@media (max-width: 760px) { .art.capture.sets img,  .art.capture img, .art.capture.red img { width: 90cqw; top: 46cqh; } }
 @media (prefers-reduced-motion: reduce) { .art, .art * { animation: none !important; transition: none !important; } }
 /* A wide tile becomes a narrow one on a phone. */
 @media (max-width: 760px) {
