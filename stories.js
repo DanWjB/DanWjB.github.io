@@ -216,16 +216,27 @@ const STORIES = [
   {
     id: "gym-machine",
     project: "gymapp-ios",
-    title: "A machine you've never used",
-    lead: "Your gym changed the equipment. The app shouldn't ask you to do sums.",
+    title: "Same number, different lift",
+    lead: "Smart progression that knows one machine isn't another.",
     platform: "iOS",
-    tech: "Swift, SwiftData",
+    tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { p: "40 kg on one cable stack is not 40 kg on another. Pulleys and leverage differ, so your history can be badly wrong on a machine you have never used." },
+      { q: "Which feature are you proud of?", a: [
+        "I'm quite proud of how the app can adjust machine targets and progression between different equipment.",
+      ] },
+      { q: "What's the problem it solves?", a: [
+        "Anyone who's worked out at multiple gyms, or even just at a gym with several types of the same machine or cables, knows the numbers on the plates don't always equate to the difficulty of the lift.",
+      ] },
+      { q: "What did you do before?", a: [
+        "When I've used other apps in a different gym to usual, I've resorted to guesstimating equivalent numbers, or just refraining from logging a lift to avoid 'messing up' my charts and targets.",
+        "So building an app that can adapt itself to this situation is incredibly useful.",
+      ] },
       { screen: "img/gym-new-machine.webp", bg: "#3a3a3c", alt: "A workout with a new machine tag" },
-      { h: "Ask Nothing" },
-      { p: "The first visit starts at 70% of your usual load, with a small “new machine” tag. Your first sets are the calibration: the remaining targets follow what you actually lift." },
-      { p: "Starting light costs one easy set. Starting heavy could mean a failed rep, so the error is chosen to fall on the safe side." },
+      { h: "How It Works" },
+      { p: "Each machine keeps its own history, so its targets and stall warnings come only from what you've lifted on it." },
+      { p: "A machine you've never used starts at 70% of your usual load, with a small “new machine” tag. There's no calibration screen. Your first two sets adjust the ones that follow." },
+      { p: "Starting light costs an easy set. Starting heavy could mean a failed rep, so the mistake is chosen to fall on the safe side." },
+      { caption: "Still to come: learning how two machines compare, and one progress line across them." },
     ],
   },
   {

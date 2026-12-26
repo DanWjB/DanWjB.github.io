@@ -37,11 +37,11 @@ const PROJECTS = [
     tiles: [
       { story: "gym-quiet", title: "Peace of mind, not notifications", sub: "It makes the call. You can always overrule it.", bg: "#101012", span: 6 },
       { story: "gym-home", title: "Everything leads to today", sub: "Past, then today, then the week", bg: "#0c0c0e", span: 6, tall: true },
+      { story: "gym-machine", title: "Same number, different lift", sub: "Every machine keeps its own history", bg: "#f2f2f7", ink: "#000", span: 6 },
       { story: "gym-design", title: "One rule for every screen", sub: "Music for your things, Fitness for your numbers", bg: "#2a0b0d", span: 4, tall: true },
       { story: "gym-medals", title: "Records that feel earned", bg: "#000", span: 2 },
       { story: "gym-covers", title: "Artwork without photos", bg: "#161618", span: 2 },
-      { story: "gym-machine", title: "A machine you've never used", bg: "#f2f2f7", ink: "#000", span: 3 },
-      { story: "gym-honest", title: "Warning only when it's true", bg: "#0c1410", span: 3 },
+      { story: "gym-honest", title: "Warning only when it's true", bg: "#0c1410", span: 6 },
       { story: "gym-less", title: "Taking things away", bg: "#e9e9ee", ink: "#000", span: 6, tall: true },
     ],
   },
