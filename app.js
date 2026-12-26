@@ -17,27 +17,11 @@ const heading = (p, level = "h2") =>
 const byId = (id) => PROJECTS.find((p) => p.id === id);
 const caseLink = (id) => `case-study.html?s=${id}`;
 
-// A short silent video that plays on repeat, in place of a heavy animated GIF.
-function loop(file, label) {
-  const video = el("video", { src: IMG + file, autoplay: "", loop: "", playsinline: "", "aria-label": label });
-  video.muted = true;
-  return video;
-}
-
 function tile(t, p) {
-  const cls = `tile w${t.span}${t.tall ? " tall" : ""}${t.fit === "cover" ? " cover" : ""}${t.title ? " titled" : ""}${t.shot ? " shot" : ""}${t.phone ? " shot phone" : ""}`;
+  const cls = `tile w${t.span}${t.tall ? " tall" : ""}`;
   return el("a", { class: cls, href: caseLink(t.story), style: `background:${t.bg};color:${t.ink || "#fff"}` },
-    t.title && el("h3", {}, t.title + " ›"),
-    t.sub && el("p", {}, t.sub),
-    t.img.endsWith(".mp4")
-      ? loop(t.img, t.alt || t.title)
-      : el("img", { src: IMG + t.img, alt: t.alt ?? t.title, loading: "lazy" }));
-}
-
-// Projects without a screenshot are a card of words only.
-function cover(p) {
-  const c = COVERS[p.id];
-  return c && el("div", { class: "cover-art", style: `background:${c.bg}` }, el("img", { src: IMG + c.img, alt: "", loading: "lazy" }));
+    ART[t.story](),
+    el("div", { class: "words" }, el("h3", {}, t.title + " ›"), t.sub && el("p", {}, t.sub)));
 }
 
 const showcase = (p) =>
@@ -49,14 +33,14 @@ const showcase = (p) =>
 const card = (p, span) =>
   el("a", { class: `card w${span}`, href: caseLink(p.id) },
     el("div", { class: "card-body" }, el("h3", {}, p.name + " ›"), el("p", {}, p.line)),
-    cover(p));
+    ART[p.id]());
 
 const featured = document.getElementById("featured");
 if (featured) {
   document.getElementById("photo").src = IMG + PHOTO;
   featured.append(...FEATURED.map((id) => showcase(byId(id))));
 
-  const others = PROJECTS.filter((p) => !p.hidden && !FEATURED.includes(p.id));
+  const others = PROJECTS.filter((p) => !FEATURED.includes(p.id));
   document.getElementById("others").append(...others.map((p) => card(p, 3)));
 
   // The bentos are built after the page loads, so jump to the linked section now.
@@ -90,9 +74,13 @@ function findStudy(id) {
     ] };
 }
 
+const heroColour = (id) =>
+  PROJECTS.flatMap((p) => p.tiles).find((t) => t.story === id)?.bg || "#161616";
+
 const page = document.getElementById("case-study");
 if (page) {
-  const s = findStudy(new URLSearchParams(location.search).get("s"));
+  const id = new URLSearchParams(location.search).get("s");
+  const s = findStudy(id);
   if (!s) {
     page.append(el("h1", { class: "story-title" }, "Case study not found"));
   } else {
@@ -103,6 +91,7 @@ if (page) {
       s.lead ? el("p", { class: "lead" }, s.lead) : "",
       s.platform ? el("p", { class: "meta" }, el("b", {}, "Platform: "), s.platform) : "",
       chips(s.tech.split(", ")),
+      ART[id] ? el("div", { class: "hero", style: `background:${heroColour(id)}` }, ART[id]()) : "",
       el("div", { class: "story" }, ...s.blocks.map(block)));
   }
 }
