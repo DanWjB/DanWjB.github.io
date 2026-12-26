@@ -119,10 +119,25 @@ section { margin-top: 150px; scroll-margin-top: 30px; }
 .story { max-width: 900px; margin: 48px auto; }
 .story > p { max-width: 34em; margin: 24px auto 0; }
 .story h2 { font-size: var(--t-h3); max-width: 714px; margin: 52px auto 0; }
-.qa { max-width: 34em; margin: 56px auto 0; font-size: var(--t-body); }
-.story .qa h2 { font-size: var(--t-body); font-style: italic; color: var(--quiet); margin: 0 0 10px; }
-.qa p { font-family: var(--serif); line-height: 1.45; margin-top: 14px; }
-.story > .qa + .caption { text-align: left; margin-top: 18px; }
+.story > .intro { font-size: calc(var(--t-body) * 1.3); line-height: 1.4; text-align: center; max-width: 28em; margin-top: 56px; }
+.qa { max-width: 34em; margin: 64px auto 0; font-size: var(--t-body); }
+.story .qa h2 { font-size: calc(var(--t-body) * 1.35); line-height: 1.2; margin: 0 0 18px; }
+.qa h2::before { content: ""; display: block; width: 32px; height: 2px; background: currentColor; opacity: .3; margin-bottom: 22px; }
+.qa p { font-family: var(--serif); line-height: 1.6; margin-top: 16px; color: #d2d2d7; }
+.story blockquote { font-family: var(--serif); font-style: italic; font-size: var(--t-h2); line-height: 1.12; text-align: center; text-wrap: balance; max-width: 16em; margin: 96px auto; }
+.story > .qa + .caption, .story > .detail + .caption { max-width: 34em; margin: 20px auto 0; text-align: center; }
+.detail { position: relative; height: 380px; margin-top: 40px; border-radius: 28px; overflow: hidden; background: #0c0c0e; }
+.detail .timeline { font-size: min(19px, 3.1cqw); top: 50%; bottom: auto; translate: -50% -50%; }
+.detail .timeline > div { margin-top: 0; }
+.detail.on-calendar { height: 260px; }
+.detail.on-bars { height: 300px; }
+.detail.on-calendar .stack, .detail.on-calendar .bars, .detail.on-stack .calendar, .detail.on-stack .bars, .detail.on-bars .calendar, .detail.on-bars .stack { display: none; }
+.hero .timeline { font-size: min(2.1cqh, 3cqw); }
+.set span { white-space: nowrap; }
+@media (max-width: 760px) { .set { grid-template-columns: 26px 1fr 52px 44px 30px; gap: 6px; } .glass { width: 92cqw; padding-inline: 12px; } }
+.next { display: block; text-align: center; margin: 112px auto 0; padding-top: 40px; border-top: 1px solid #ffffff1f; max-width: 34em; }
+.next span { display: block; color: var(--quiet); font-style: italic; font-family: var(--serif); }
+.next b { display: block; font-size: var(--t-h3); margin-top: 6px; }
 .story h2 + p { margin-top: 8px; }
 .story figure { margin-top: 36px; }
 .story figure img, .row img { display: block; width: 100%; border-radius: 28px; }

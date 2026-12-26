@@ -93,70 +93,80 @@ const STORIES = [
   {
     id: "gym-quiet",
     project: "gymapp-ios",
-    title: "Peace of mind, not notifications",
-    lead: "Smart enough to make the call. Quiet enough to forget about.",
+    title: "Out of mind, by design",
+    lead: "On building a training app that thinks for you without asking for your attention.",
     platform: "iOS",
     tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { q: "Why did you build it?", a: [
+      { intro: "GymApp logs your strength training and works out what comes next. This first conversation is about why it exists, and how something that clever can stay so quiet." },
+      { q: "Where did it begin?", a: [
         "I've always found that many free tracking apps didn't offer the progression systems and flexibility, such as multiple gyms, to train the way I wanted to. I'd have to adjust how I was logging my workout to fit the app, not vice versa.",
-        "I also found that other apps that did offer smart features felt cluttered or disruptive, their 'smartness' taking away from the simple, out-of-mind experience I wanted, to feel focused at the gym.",
       ] },
-      { screen: "img/gym-exercise.webp", bg: "#4a1718", alt: "An exercise page leading with the last weight lifted" },
+      { q: "Smarter apps exist. What was wrong with them?", a: [
+        "Other apps that did offer smart features felt cluttered or disruptive, their 'smartness' taking away from the simple, out-of-mind experience I wanted, to feel focused at the gym.",
+      ] },
+      { pull: "Peace of mind without the loss of autonomy." },
       { q: "So how should a smart app behave?", a: [
         "GymApp is intentionally discreet. It adjusts your workout from learned behaviours to help you keep peace of mind that you're training optimally, without overloading you with popups and suggestions.",
-        "We always favoured making the right decision for the user, offering an explanation if wanted, and allowing them to overrule, rather than constant suggestions and asks. Peace of mind without the loss of autonomy.",
+        "We always favoured making the right decision for the user, offering an explanation if wanted, and allowing them to overrule, rather than constant suggestions and asks.",
       ] },
+      { screen: "img/gym-exercise.webp", bg: "#4a1718", alt: "An exercise page leading with the last weight lifted" },
       { caption: "A stalled lift gets one small tag that opens the reason. Any target can be changed, and suggestions can be switched off for an exercise." },
     ],
   },
   {
     id: "gym-home",
     project: "gymapp-ios",
-    title: "Everything leads to today",
-    lead: "Home is where everything starts, and it reads like time passing.",
+    title: "The starting point",
+    lead: "On designing a Home screen that reads like time passing.",
     platform: "iOS",
     tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { q: "What should Home be?", a: [
+      { intro: "Home holds your history, today's workout and your week on one continuous page. Here's why each sits where it does." },
+      { q: "What did you want Home to be?", a: [
         "I wanted Home to truly feel like the starting point for how a user interacts with the app.",
       ] },
-      { q: "Why does history sit above today?", a: [
+      { q: "Why does your history sit above today?", a: [
         "Its layout has a chronology to it: my past workouts are on the page, leading up to what I will do today and my week overview.",
-        "It has both an ease of use and speed to navigate, as well as a more thematic sense of your gym journey feeling continuous. My history is not tucked away, it leads directly up to today.",
+        "It's easy and quick to navigate, and there's a more thematic sense of your gym journey feeling continuous.",
       ] },
-      { caption: "History used to be a separate page. It now lives only in the calendar above Home." },
-      { q: "How does the active program work?", a: [
+      { detail: "calendar" },
+      { pull: "My history is not tucked away. It leads directly up to today." },
+      { q: "And today itself?", a: [
         "I wanted the active program to act as a smart stack: what I want should be on top.",
         "But people and their gym schedules aren't always perfect. Sometimes I want to skip a routine or jump to a different day in my program, and it should be easy to do so.",
         "It's another example of how the app subtly and unobtrusively nudges you on the right path, but never forces or restricts your own decision making.",
       ] },
+      { detail: "stack" },
       { caption: "An early design asked whether to skip the next routine when you started another. That question was removed." },
-      { q: "Why show weekly sets here?", a: [
+      { q: "Why end on weekly sets?", a: [
         "The bars are a simple way of keeping the user informed. What should I focus on today? Which muscles need training?",
         "And it's rewarding to keep those bars topped up as I work out through the week.",
       ] },
+      { detail: "bars" },
       { caption: "Tried and cut: cards for weekly stats, readiness and briefings, and a Start bar pinned to the screen." },
     ],
   },
   {
     id: "gym-machine",
     project: "gymapp-ios",
-    title: "Same number, different lift",
-    lead: "Smart progression that knows one machine isn't another.",
+    title: "Progression that travels",
+    lead: "On smart targets that know one machine isn't another.",
     platform: "iOS",
     tech: "Swift, SwiftUI, SwiftData",
     blocks: [
-      { q: "Which feature are you proud of?", a: [
-        "I'm quite proud of how the app can adjust machine targets and progression between different equipment.",
+      { intro: "A weight stack's numbers only mean something on the machine they came from. This conversation is about progression that understands that." },
+      { q: "Which feature are you most proud of?", a: [
+        "How the app can adjust machine targets and progression between different equipment.",
       ] },
-      { q: "What's the problem it solves?", a: [
+      { q: "Why does it matter?", a: [
         "Anyone who's worked out at multiple gyms, or even just at a gym with several types of the same machine or cables, knows the numbers on the plates don't always equate to the difficulty of the lift.",
       ] },
       { q: "What did you do before?", a: [
         "When I've used other apps in a different gym to usual, I've resorted to guesstimating equivalent numbers, or just refraining from logging a lift to avoid 'messing up' my charts and targets.",
         "So building an app that can adapt itself to this situation is incredibly useful.",
       ] },
+      { pull: "The numbers on the plates don't always equate to the difficulty of the lift." },
       { screen: "img/gym-new-machine.webp", bg: "#3a3a3c", alt: "A workout with a new machine tag" },
       { h: "How It Works" },
       { p: "Each machine keeps its own history, so its targets and stall warnings come only from what you've lifted on it." },

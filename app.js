@@ -50,6 +50,10 @@ if (featured) {
 const shot = (i) => el("img", { src: i.src || i.img, alt: i.alt, loading: "lazy" });
 
 function block(b) {
+  if (b.intro) return el("p", { class: "intro" }, b.intro);
+  if (b.pull) return el("blockquote", {}, b.pull);
+  // One part of the Home artwork, with the rest dimmed.
+  if (b.detail) return el("div", { class: `detail on-${b.detail}` }, ART["gym-home"]());
   if (b.q) return el("section", { class: "qa" }, el("h2", {}, b.q), ...b.a.map((t) => el("p", {}, t)));
   if (b.h) return el("h2", {}, b.h);
   if (b.p) return el("p", {}, b.p);
@@ -78,6 +82,15 @@ function findStudy(id) {
 const heroColour = (id) =>
   PROJECTS.flatMap((p) => p.tiles).find((t) => t.story === id)?.bg || "#161616";
 
+// The following article in the same project, for projects with written ones.
+function nextStory(id, p) {
+  const written = p.tiles.filter((t) => STORIES.some((s) => s.id === t.story && s.blocks.some((b) => b.q)));
+  const i = written.findIndex((t) => t.story === id);
+  if (i < 0 || written.length < 2) return "";
+  const next = written[(i + 1) % written.length];
+  return el("a", { class: "next", href: caseLink(next.story) }, el("span", {}, "Next conversation"), el("b", {}, next.title + " ›"));
+}
+
 const page = document.getElementById("case-study");
 if (page) {
   const id = new URLSearchParams(location.search).get("s");
@@ -93,7 +106,7 @@ if (page) {
       s.platform ? el("p", { class: "meta" }, el("b", {}, "Platform: "), s.platform) : "",
       chips(s.tech.split(", ")),
       ART[id] ? el("div", { class: "hero", style: `background:${heroColour(id)}` }, ART[id]()) : "",
-      el("div", { class: "story" }, ...s.blocks.map(block)));
+      el("div", { class: "story" }, ...s.blocks.map(block), nextStory(id, s.project)));
   }
 }
 

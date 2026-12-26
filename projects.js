@@ -35,9 +35,9 @@ const PROJECTS = [
       "Every screen answers to one rule: collections look like Apple Music, measurements of you look like Fitness.",
     ],
     tiles: [
-      { story: "gym-quiet", title: "Peace of mind, not notifications", sub: "It makes the call. You can always overrule it.", bg: "#101012", span: 3 },
-      { story: "gym-home", title: "Everything leads to today", sub: "Past, then today, then the week", bg: "#0c0c0e", span: 3, tall: true },
-      { story: "gym-machine", title: "Same number, different lift", sub: "Every machine keeps its own history", bg: "#f2f2f7", ink: "#000", span: 3 },
+      { story: "gym-quiet", title: "Out of mind, by design", sub: "Why GymApp makes the call, quietly", bg: "#101012", span: 3 },
+      { story: "gym-home", title: "The starting point", sub: "Designing Home: past, today, the week", bg: "#0c0c0e", span: 3, tall: true },
+      { story: "gym-machine", title: "Progression that travels", sub: "Smart targets for every machine", bg: "#f2f2f7", ink: "#000", span: 3 },
     ],
   },
   {
